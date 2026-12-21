@@ -26,10 +26,9 @@ def answer_question(
     client: OpenAI | None = None,
     top_k: int = 2,
 ) -> dict:
-    client = client or OpenAI()
     hits = retriever.search(question, top_k=top_k, mode="hybrid")
 
-    # Relevance floor: if nothing matched BM25 AND top cosine is weak, refuse immediately
+    # Relevance floor: refuse immediately without creating/calling an LLM client
     top = hits[0] if hits else None
     if not top or (top["bm25_rank"] is None and top["cosine"] < MIN_COSINE_WITHOUT_BM25):
         return {
@@ -39,6 +38,7 @@ def answer_question(
             "refused_by_gate": True,
         }
 
+    client = client or OpenAI()
     context_blocks = [
         f"[{h['source']}#{h['section']}]\n{h['text']}"
         for h in hits
@@ -73,7 +73,7 @@ if __name__ == "__main__":
     questions = [
         "What happens when I exceed the API rate limit and how should I retry?",
         "How do we undo a broken release?",
-        "What is the company's remote work policy?",  # Should refuse cleanly
+        "What is the company's remote work policy?",
     ]
 
     for q in questions:
