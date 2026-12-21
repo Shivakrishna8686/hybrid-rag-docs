@@ -3,3 +3,5 @@ python-dotenv
 rank-bm25
 numpy
 pytest
+mcp>=2,<3
+pydantic
