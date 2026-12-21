@@ -1,0 +1,44 @@
+[
+  {
+    "id": "rate_limit_exact",
+    "question": "What HTTP status code and header are returned when rate limits are exceeded?",
+    "expected_source": "rate-limits.md",
+    "expected_citation": "[rate-limits.md#Rate Limits]",
+    "should_refuse": false
+  },
+  {
+    "id": "auth_expiry",
+    "question": "How long do Bearer tokens last and how do clients renew them?",
+    "expected_source": "auth.md",
+    "expected_citation": "[auth.md#Authentication]",
+    "should_refuse": false
+  },
+  {
+    "id": "deploy_rollback_paraphrase",
+    "question": "How do we undo a broken release?",
+    "expected_source": "deployments.md",
+    "expected_citation": "[deployments.md#Deployments]",
+    "should_refuse": false
+  },
+  {
+    "id": "migrations_order",
+    "question": "Do database migrations run before or after traffic shifts to new containers?",
+    "expected_source": "deployments.md",
+    "expected_citation": "[deployments.md#Deployments]",
+    "should_refuse": false
+  },
+  {
+    "id": "unanswerable_remote_work",
+    "question": "What is the company's remote work policy?",
+    "expected_source": null,
+    "expected_citation": null,
+    "should_refuse": true
+  },
+  {
+    "id": "unanswerable_pricing",
+    "question": "How much does the Enterprise tier cost per month?",
+    "expected_source": null,
+    "expected_citation": null,
+    "should_refuse": true
+  }
+]
